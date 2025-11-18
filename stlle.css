@@ -1,0 +1,562 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins',sans-serif;
+}
+:root {
+  --clr: #222327;
+}
+
+/* .navigation {
+
+  position: fixed;
+  top: 140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680px;
+  background: #fff;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+} */
+/* ===== تعديل شامل لشريط التنقل ليكون في المنتصف والنصوص داخل الأيقونة ===== */
+
+.navigation {
+  position: fixed;
+  top: 138px;                     /* قريب من أعلى الصفحة */
+  left: 50%;
+  transform: translateX(-50%);  /* يضمن التمركز الأفقي تماماً */
+  width: min(100%, 580px);      /* يأخذ كامل عرض الشاشة حتى 680px */
+  background: #fff;
+  border-radius: 0 0 12px 12px;
+  padding: 6px 10px;
+  z-index: 9999;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  /* تأكد أن الحاوية لا تتسبب بتمدد غير مرغوب */
+  box-sizing: border-box;
+}
+
+/* نسمح للقائمة أن تستخدم كامل عرض nav، مع توسيط المحتوى */
+.navigation ul {
+  display: flex;
+  justify-content: center;     /* يركّز العناصر داخل الشريط */
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;            /* يقص أي آثار خارجية */
+}
+
+/* كل عنصر يتصرف كحجم ثابت لكن قابِل للانكماش عند الحاجة */
+.navigation ul li {
+  list-style: none;
+  flex: 0 1 auto;              /* لا يوسّع بشكل زائد، لكن يمكن أن ينكمش */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  min-width: 48px;             /* العرض الأدنى لكل أيقونة */
+  box-sizing: border-box;
+}
+
+/* الرابط داخل العنصر */
+.navigation ul li a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  color: #222327;
+  font-weight: 500;
+  padding: 6px 8px;
+  box-sizing: border-box;
+}
+
+/* الأيقونة: حذف line-height الكبير الذي كان يطيح التنسيق */
+.navigation ul li a .icon {
+  font-size: 1.45rem;
+  line-height: 1;
+  display: block;
+}
+
+/* النص تحت الأيقونة: داخل العنصر ومقصور إن لزم */
+.navigation ul li a .text {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 78px;       /* يضمن النص يبقى داخل حدود العنصر */
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* حالة العنصر النشط أو عند المرور */
+.navigation ul li.active a,
+.navigation ul li a:hover {
+  color: #0612f7;
+  transform: translateY(-2px);
+}
+
+/* ===== استجابة شاشات الجوال الصغيرة ===== */
+@media (max-width: 480px) {
+  .navigation {
+    top: 6px;
+    padding: 6px 6px;
+    width: calc(100% - 12px); /* ترك مسافة جانبية صغيرة */
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .navigation ul {
+    gap: 6px;
+    justify-content: space-between; /* يوزع العناصر بشكل متساوٍ */
+    padding: 0 6px;
+  }
+
+  .navigation ul li {
+    min-width: 42px;
+    padding: 2px;
+  }
+
+  .navigation ul li a .icon {
+    font-size: 1.25rem;
+  }
+
+  .navigation ul li a .text {
+    font-size: 0.62rem;
+    max-width: 56px;
+  }
+}
+
+/* ===== إذا كان لا يزال فيه ازدحام (جوال جداً صغير) نسمح بالتمرير الأفقي ===== */
+@media (max-width: 360px) {
+  .navigation ul {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* تخفي شريط التمرير بشكل معتدل */
+  .navigation ul::-webkit-scrollbar { height: 6px; }
+  .navigation ul::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 6px; }
+}
+
+
+/* تأثير الإضاءة القوي عند المرور على أي عنصر */
+.navigation ul li a:hover .icon,
+.navigation ul li a:hover .text {
+    color: #0612f7; /* لون الإضاءة */
+    text-shadow: 
+        0 0 5px #222322,
+        0 0 10px #fff,
+        0 0 20px blue,
+        0 0 30px #29fd53; /* توهج قوي */
+}
+
+.navigation ul li a:hover {
+    box-shadow: 0 0 15px blue, 0 0 30px blue, 0 0 45px blue; /* توهج حول العنصر */
+    transition: all 0.3s ease;
+}
+
+
+/* .navigation ul li a .text {
+  position: fixed;
+  font-size: 0.79em;
+  opacity: 1;
+  transform: translateY(20px);
+  transition: 0.3s;
+} */
+ .navigation ul li a .text {
+  position: relative;
+  font-size: 0.79em;
+  opacity: 1;
+  transform: translateY(10px);
+  transition: 0.3s;
+}
+
+
+.navigation ul li.active a .text {
+  opacity: 1;
+  transform: translateY(10px);
+}
+
+
+@media (max-width: 480px) {
+  .navigation {
+    width: 95%;
+    height: 60px;
+    top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .navigation ul li {
+    width: 55px;
+    height: 55px;
+    margin: 0 4px;
+  }
+
+  .navigation ul li a .icon {
+    font-size: 1.4em;
+    line-height: 55px;
+  }
+
+  .navigation ul li a .text {
+    font-size: 0.65em;
+    transform: translateY(8px);
+  }
+}
+
+/* movement of moon and sun */
+:root{ --sun-duration:25s; }
+.BODY{
+  margin:0;
+  height:100vh;
+   overflow-y: auto;
+  overflow-x: hidden;
+  font-family:sans-serif;
+  background:#000;
+}
+
+/* السماء */
+.sky{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  background: linear-gradient(to top, #87ceeb, #aee1f9);
+  transition: background 0.3s linear;
+}
+
+/* النجوم */
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1s linear;
+}
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background: white;
+  opacity:0.1;
+  transform:translate(-50%,-50%) scale(1);
+  filter:drop-shadow(0 0 4px rgba(255,255,255,0.5));
+  animation: twinkle 3s infinite ease-in-out;
+}
+@keyframes twinkle{
+  0%{ opacity:0.1; transform:scale(0.9);}
+  50%{ opacity:1; transform:scale(1.1);}
+  100%{ opacity:0.1; transform:scale(0.9);}
+}
+
+/* الشمس */
+.sun{
+  position:absolute;
+  width:min(12vmin,12vw);
+  height:min(12vmin,12vw);
+  border-radius:50%;
+  background:yellow;
+  box-shadow:0 0 30px 10px rgba(255,255,0,0.35);
+  top:50%;
+  left:0%;
+  transform:translate(-50%,-50%);
+  transition:opacity 1s linear;
+  z-index:5;
+}
+
+/* القمر */
+.moon{
+  position:absolute;
+  width:min(11vmin,11vw);
+  height:min(11vmin,11vw);
+  border-radius:50%;
+  background:linear-gradient(180deg,#fff,#e6e6e6);
+  box-shadow:0 0 20px 8px rgba(255,255,255,0.18);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  opacity:0;
+  transition:opacity 1s linear;
+  z-index:6;
+}
+
+/* الزر */
+#toggle-animation{
+  position:fixed;
+  bottom:1em; right:1em;
+  color:#fff;
+  border:none;
+  background:rgba(0,0,0,0.6);
+  padding:0.5em 1em;
+  cursor:pointer;
+  border-radius:8px;
+  font-size:clamp(12px,3vmin,18px);
+  z-index:20;
+}
+#toggle-animation:hover{ background: rgba(255,255,255,0.12); }
+
+.shop-header, .shop-products {
+  position: relative; /* حتى تكون فوق الخلفية */
+  z-index: 10; /* أعلى من الشمس والقمر والنجوم */
+  color: white; /* النصوص تظهر على خلفية الليل */
+}
+/* ======== العنوان الرئيسي ======== */
+.header {
+  text-align: center;
+  background: linear-gradient(135deg, #014001, #087a08);
+  color: white;
+  padding: 20px 0;
+  box-shadow: 0 4px 10px rgba(0, 128, 0, 0.4);
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  position: relative;
+  text-shadow: 0 0 10px #fff;
+}
+
+.header p {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #e2ffe2;
+}
+
+.products {
+  position: relative; /* لضبط موضعها داخل الصفحة */
+  z-index: 10;
+  display: flex; 
+  gap: 200px; /* المسافة بين الصور */
+  margin: 100px 400px; /* مكان الحاوية في الصفحة */
+  padding: 130px;
+}
+.product {
+  width: 150px;
+  height: auto;
+}
+
+/* =====  تصميم البطاقات ===== */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin: 150px auto;
+  padding: 0px;
+  max-width: 1000px;
+  position: relative;
+  z-index: 20;
+}
+
+/* تصميم البطاقة */
+.section-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 15px;
+  width: 250px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(243, 12, 0, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+
+/* الصورة */
+.section-card img {
+  width: 100%;
+  height: 160px;
+  border-radius: 15px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* عند تمرير الماوس */
+.section-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 25px rgba(225, 0, 3, 0.915);
+  border-color: rgba(242, 103, 11, 0.863);
+}
+
+.section-card:hover img {
+  transform: scale(1.05);
+}
+
+/* العنوان */
+.section-card h2 {
+  margin: 15px 0;
+  font-size: 1.9rem;
+  color: #29fd53;
+  text-shadow: 0 0 8px rgba(41, 253, 83, 0.8);
+}
+
+/* الزر */
+.section-card .btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #29fd53ac;
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(41, 253, 83, 0.6);
+}
+
+.section-card .btn:hover {
+  background: #fff;
+  color: #111;
+  box-shadow: 0 0 20px #fd0404, 0 0 40px #fd4229;
+}
+
+/* متجاوبة للشاشات الصغيرة */
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+    align-items: center;
+  }
+  .section-card {
+    width: 85%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*==============================*/
+/*        هواتف صغيرة جداً      */
+/*==============================*/
+@media (max-width: 480px) {
+
+  /* شريط الـ navigation */
+  .navigation {
+    width: 95%;
+    height: 60px;
+    top: 20px;
+    padding: 5px 10px;
+  }
+
+  .navigation ul {
+    gap: 0;
+  }
+
+  .navigation ul li {
+    width: 50px;
+    height: 50px;
+  }
+
+  .navigation ul li a .icon {
+    font-size: 1.3em;
+    line-height: 55px;
+  }
+
+  .navigation ul li a .text {
+    font-size: 0.65em;
+    transform: translateY(10px);
+  }
+
+  /* المنتجات أعلى الصفحة */
+  .products {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    margin: 30px auto;
+    padding: 0;
+    align-items: center;
+  }
+
+  .product {
+    width: 120px;
+  }
+
+  /* البطاقات */
+  main {
+    margin: 60px auto;
+    padding: 10px;
+    gap: 25px;
+  }
+
+  .section-card {
+    width: 95%;
+    padding: 12px;
+  }
+
+  .section-card img {
+    height: 140px;
+  }
+
+  .section-card h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/*==============================*/
+/*         هواتف 600px          */
+/*==============================*/
+@media (max-width: 600px) {
+
+  .products {
+    flex-direction: column;
+    gap: 80px;
+    margin: 40px auto;
+  }
+
+  .navigation {
+    width: 90%;
+  }
+
+  .section-card {
+    width: 90%;
+  }
+}
+
+/*==============================*/
+/*        تابلت 768px           */
+/*==============================*/
+@media (max-width: 768px) {
+
+  .products {
+    flex-direction: column;
+    gap: 120px;
+    margin: 60px auto;
+  }
+
+  main {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .section-card {
+    width: 80%;
+  }
+}
+

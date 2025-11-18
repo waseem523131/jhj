@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Realistic Sun & Moon Transition with Stars</title>
+  <link rel="stylesheet" href="./stlle.css">
+</head>
+<body class="BODY">
+
+  <!-- شريط التنقل -->
+  <nav class="navigation" role="navigation" aria-label="قائمة الموقع">
+    <ul>
+      <li>
+        <a href="./my_profile/profiel.html">
+          <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+          <span class="text">عن المبرمج</span>
+        </a>
+      </li>
+      <li>
+        <a href="./html/sin_up1.html">
+          <span class="icon"><ion-icon name="log-out-sharp"></ion-icon></span>
+          <span class="text">حساب جديد</span>
+        </a>
+      </li>
+      <li>
+        <a href="./html/call with_us.html">
+          <span class="icon"><ion-icon name="call-outline"></ion-icon></span>
+          <span class="text">تواصل معنا</span>
+        </a>
+      </li>
+      <li class="active">
+        <a href="index.html">
+          <span class="icon"><ion-icon name="logo-electron"></ion-icon></span>
+          <span class="text">المشتريات</span>
+        </a>
+      </li>
+      <li>
+        <a href="./html/about.html">
+          <span class="icon"><ion-icon name="pricetags-outline"></ion-icon></span>
+          <span class="text">عن المتجر</span>
+        </a>
+      </li>
+      <li>
+        <a href="index.html">
+          <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
+          <span class="text">الرئيسية</span>
+        </a>
+      </li>
+    </ul>
+    <div class="indicator" aria-hidden="true"></div>
+  </nav>
+
+  <!-- خلفية الشمس والقمر والنجوم -->
+  <div class="sky" id="sky"></div>
+  <div class="stars" id="stars"></div>
+  <div class="sun" id="sun"></div>
+  <div class="moon" id="moon"></div>
+  <button id="toggle-animation" aria-pressed="false">Toggle</button>
+
+  <header class="header">
+    <h1 class="site-title" data-text="متجر الجيل الجديد">ALwaseem store</h1>
+    <p>في خدمتكم</p>
+  </header>
+
+  <main class="main-sections">
+    <div class="section-card">
+      <img src="media/downloadd.png" alt="التلفونات">
+      <h2>📱 التلفونات</h2>
+      <a href="html/phone_page.html" class="btn">اذهب للتلفونات</a>
+    </div>
+
+    <div class="section-card">
+      <img src="media/images(8).jfif" alt="الكمبيوترات">
+      <h2>💻 الكمبيوترات</h2>
+      <a href="html/computer_page.html" class="btn">اذهب للكمبيوترات</a>
+    </div>
+
+    <div class="section-card">
+      <img src="media/photo(5).jfif" alt="الساعات">
+      <h2>⌚ الساعات</h2>
+      <a href="html/houre_page.html" class="btn">اذهب للساعات</a>
+    </div>
+
+    <div class="section-card">
+      <img src="media/photo(2).jfif" alt="عينة">
+      <h2>📦 منتج آخر</h2>
+      <a href="html/houre_page.html" class="btn">اذهب</a>
+    </div>
+  </main>
+
+  <!-- أيقونات Ion -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <script src="./myscri.js"></script>
+</body>
+</html>
